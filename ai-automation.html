@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Automation for Companies — IT Department Nigeria (itdepartment.ng)</title>
+  <meta name="description"
+    content="Practical AI automations for Nigerian companies across WhatsApp, email, Excel, invoices, HR, and meetings—built safely with human approvals." />
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Want to see which daily tasks your office can automate?</span>
+    <a href="#automation-contact">Book a Free Workflow Audit &rarr;</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="IT Department Home">
+        <img src="logo-full-light.svg" alt="IT Department" class="brand-full-logo" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#services">What We Do</a>
+        <a href="ai-automation.html" class="active">AI Automation</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="calculator.html" class="btn btn-outline-white btn-sm">See Your Price</a>
+        <a href="#automation-contact" class="btn btn-white btn-sm">Book Audit &rarr;</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="index.html#services">What We Do</a>
+      <a href="ai-automation.html" class="active">AI Automation</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="calculator.html">Price Calculator</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Live Auto-Typing Automation Simulator -->
+  <section class="auto-hero">
+    <div class="auto-hero-bg" aria-hidden="true"></div>
+    <div class="auto-hero-overlay" aria-hidden="true"></div>
+
+    <div class="container auto-hero-inner">
+      <div class="auto-hero-grid">
+        <div>
+          <span class="eyebrow">AI Automation for Companies</span>
+          <h1 class="hero-title" style="font-size: clamp(2.2rem, 4.3vw, 3.65rem);">Let AI handle the repetitive work your staff do every day.</h1>
+          <p class="hero-subtitle" style="margin-bottom: 30px;">
+            We study how your office works across WhatsApp, email, Excel, invoices and meetings—then build safe
+            automations that save your team hours every week without hiring extra staff.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#automation-contact" class="btn btn-white">Book a Free Workflow Audit &rarr;</a>
+            <a href="#samples" class="btn btn-outline-white">See 9 Real Samples</a>
+          </div>
+          <div class="auto-trust-strip">
+            <span>✓ WhatsApp &amp; Email Ready</span>
+            <span>✓ Human Approval Built In</span>
+            <span>✓ Live in 1–2 Weeks</span>
+          </div>
+        </div>
+
+        <!-- Live Animated Simulator: WhatsApp -> AI -> Email & Excel -->
+        <div class="live-demo-window" id="autoLiveDemo" aria-label="Live AI Automation Preview">
+          <div class="demo-topbar">
+            <div class="demo-live-badge">
+              <span class="demo-pulse-dot" aria-hidden="true"></span>
+              <span>Live Automation Preview</span>
+            </div>
+            <div class="demo-tabs" role="tablist" aria-label="Automation scenarios">
+              <button type="button" class="demo-tab-btn active" data-demo="0">WhatsApp &rarr; Email</button>
+              <button type="button" class="demo-tab-btn" data-demo="1">Meeting &rarr; Minutes</button>
+              <button type="button" class="demo-tab-btn" data-demo="2">CV &rarr; Shortlist</button>
+            </div>
+          </div>
+
+          <div class="demo-stage">
+            <div class="demo-incoming">
+              <div class="demo-incoming-head">
+                <span class="demo-source-badge" id="demoSourceBadge">WhatsApp</span>
+                <span class="demo-source-sender" id="demoSourceSender">Supplier Desk • 2:14 PM</span>
+              </div>
+              <p class="demo-source-msg" id="demoSourceMsg">
+                Good afternoon, please find attached our supply invoice for Ikeja warehouse.
+              </p>
+              <span class="demo-file-chip" id="demoFileChip">&#128196; KanoPackaging_INV-402.pdf</span>
+            </div>
+
+            <div class="demo-transfer-bar">
+              <span class="demo-transfer-label" id="demoTransferLabel">WhatsApp &rarr; AI Extracting Invoice &rarr; Email &amp; Excel</span>
+              <div class="demo-track">
+                <div class="demo-track-fill" id="demoTrackFill"></div>
+              </div>
+            </div>
+
+            <div class="demo-output">
+              <div class="demo-output-meta">
+                <div><strong>To:</strong> <span id="demoOutTo">finance@yourcompany.ng</span></div>
+                <div><strong>Subject:</strong> <span id="demoOutSubject">New Invoice Logged: Kano Packaging Ltd — &#8358;1,480,000</span></div>
+              </div>
+              <div class="demo-typed-wrap"><span id="demoTypedBody"></span><span class="demo-cursor" aria-hidden="true"></span></div>
+              <span class="demo-status-pill" id="demoStatusPill">Reading document...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Highlights Strip (Editorial Photography) -->
+  <section class="section-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Built Around Your Office</span>
+        <h2 class="section-title">Connect the tools your team already opens every morning.</h2>
+        <p class="section-desc">
+          No complicated software to learn—your staff keep using WhatsApp, email, and Excel while AI does the busywork behind the scenes.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div>
+            <div class="service-img-wrap">
+              <img src="auto-whatsapp-office.jpg" alt="Nigerian operations manager reviewing WhatsApp and laptop workflow" loading="lazy" />
+              <span class="service-num-badge">01 / WHATSAPP TO EMAIL</span>
+            </div>
+            <div class="service-body">
+              <h3>Turn WhatsApp Photos &amp; PDFs Into Clean Emails and Excel Rows</h3>
+              <p>Suppliers and clients already send invoices, receipts, and orders on WhatsApp. AI reads them and updates your records automatically.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-img-wrap">
+              <img src="service-windows-ai.jpg" alt="Employee working with AI assistant on laptop" loading="lazy" />
+              <span class="service-num-badge">02 / OFFICE ASSISTANT</span>
+            </div>
+            <div class="service-body">
+              <h3>Auto-Written Meeting Minutes, Drafts &amp; Document Summaries</h3>
+              <p>From 40-page contracts to weekly boardroom meetings, AI turns long files and discussions into clear action items in seconds.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-img-wrap">
+              <img src="service-office-team.jpg" alt="Office team collaborating with human approval controls" loading="lazy" />
+              <span class="service-num-badge">03 / HUMAN CONTROL</span>
+            </div>
+            <div class="service-body">
+              <h3>Built Around Your Existing Team, With Approval on Every Key Step</h3>
+              <p>AI prepares the numbers, shortlists, and draft replies—your Finance, HR, and Operations managers still give the final go-ahead.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: AI Automation Samples -->
+  <section class="section-offwhite" id="samples">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">01 // Real-World Samples</span>
+        <h2 class="section-title">9 ways Nigerian companies use AI automation today.</h2>
+        <p class="section-desc">
+          Filter by department to see practical examples we build around the tools your team already uses.
+        </p>
+      </div>
+
+      <div class="auto-filter-bar" role="tablist" aria-label="Filter AI automation samples">
+        <button type="button" class="auto-filter-btn active" data-filter="all">All Samples (9)</button>
+        <button type="button" class="auto-filter-btn" data-filter="sales">Sales &amp; WhatsApp</button>
+        <button type="button" class="auto-filter-btn" data-filter="finance">Finance &amp; Admin</button>
+        <button type="button" class="auto-filter-btn" data-filter="hr">HR &amp; People</button>
+        <button type="button" class="auto-filter-btn" data-filter="ops">Operations &amp; Meetings</button>
+      </div>
+
+      <div class="auto-samples-grid">
+
+        <!-- Sample 1 -->
+        <article class="sample-card" data-category="sales">
+          <div>
+            <span class="sample-tag">Sales &amp; WhatsApp</span>
+            <h3 class="sample-title">24/7 WhatsApp Lead &amp; Customer Assistant</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Enquiries sit unanswered after 5 PM or get lost in staff chats.</div>
+              <div class="sample-after"><strong>With AI:</strong> Replies instantly with your services and prices, answers common questions, books calls, and logs every lead into Google Sheets.</div>
+            </div>
+            <div class="sample-flow">WhatsApp message &rarr; AI replies &amp; qualifies &rarr; Saved to Google Sheet</div>
+          </div>
+          <div class="sample-tools">Connects: WhatsApp &bull; Google Sheets &bull; Email</div>
+        </article>
+
+        <!-- Sample 2 -->
+        <article class="sample-card" data-category="finance">
+          <div>
+            <span class="sample-tag">Finance &amp; Admin</span>
+            <h3 class="sample-title">Invoice &amp; Transfer Receipt Reader</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Finance types vendor names, amounts, and dates from PDFs and screenshots by hand.</div>
+              <div class="sample-after"><strong>With AI:</strong> Forward any invoice or bank receipt; AI pulls the vendor, total, VAT, and date into your expense tracker ready for review.</div>
+            </div>
+            <div class="sample-flow">Email / WhatsApp photo &rarr; AI extracts figures &rarr; Logged in Excel / Sheets</div>
+          </div>
+          <div class="sample-tools">Connects: Email &bull; WhatsApp &bull; Excel / Google Sheets</div>
+        </article>
+
+        <!-- Sample 3 -->
+        <article class="sample-card" data-category="ops">
+          <div>
+            <span class="sample-tag">Operations &amp; Meetings</span>
+            <h3 class="sample-title">Automatic Meeting Minutes &amp; Action Items</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Someone spends an hour typing notes after every meeting, and tasks get forgotten.</div>
+              <div class="sample-after"><strong>With AI:</strong> Records in-person or online meetings, writes clear minutes with who owns each task, and emails every attendee once reviewed.</div>
+            </div>
+            <div class="sample-flow">Meeting recording &rarr; AI writes minutes &rarr; Emailed to all attendees</div>
+          </div>
+          <div class="sample-tools">Connects: Office Assistant App &bull; Email &bull; Word</div>
+        </article>
+
+        <!-- Sample 4 -->
+        <article class="sample-card" data-category="hr">
+          <div>
+            <span class="sample-tag">HR &amp; People</span>
+            <h3 class="sample-title">CV Screening &amp; Shortlist Builder</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> HR opens hundreds of CV attachments one by one to find qualified applicants.</div>
+              <div class="sample-after"><strong>With AI:</strong> Reads incoming CVs against your role checklist, builds a ranked shortlist table with reasons, and drafts interview invites.</div>
+            </div>
+            <div class="sample-flow">Job inbox &rarr; AI scores CVs &rarr; Shortlist sheet + draft invites</div>
+          </div>
+          <div class="sample-tools">Connects: Gmail / Outlook &bull; Google Sheets &bull; Word</div>
+        </article>
+
+        <!-- Sample 5 -->
+        <article class="sample-card" data-category="finance">
+          <div>
+            <span class="sample-tag">Finance &amp; Admin</span>
+            <h3 class="sample-title">Daily 6 PM Executive Brief for the CEO</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Management waits until Friday—or chases three departments—to know how the week is going.</div>
+              <div class="sample-after"><strong>With AI:</strong> Collects today's sales totals, unpaid invoices, and open customer issues into one short WhatsApp or email summary every evening.</div>
+            </div>
+            <div class="sample-flow">Company sheets &rarr; AI summarises numbers &rarr; 6 PM CEO brief</div>
+          </div>
+          <div class="sample-tools">Connects: Google Sheets / Excel &bull; WhatsApp &bull; Email</div>
+        </article>
+
+        <!-- Sample 6 -->
+        <article class="sample-card" data-category="hr">
+          <div>
+            <span class="sample-tag">HR &amp; People</span>
+            <h3 class="sample-title">One-Form Staff Onboarding &amp; Exit Checklist</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> New hires wait days for laptops, emails, and welcome letters; exiting staff keep old access.</div>
+              <div class="sample-after"><strong>With AI:</strong> HR fills one short form; the system drafts the offer/welcome letter, creates setup tasks for IT, and tracks every checklist item.</div>
+            </div>
+            <div class="sample-flow">HR form &rarr; Welcome docs &amp; IT tasks created &rarr; HR notified when ready</div>
+          </div>
+          <div class="sample-tools">Connects: Google Forms / Sheets &bull; Email &bull; IT Department</div>
+        </article>
+
+        <!-- Sample 7 -->
+        <article class="sample-card" data-category="ops">
+          <div>
+            <span class="sample-tag">Operations &amp; Meetings</span>
+            <h3 class="sample-title">Contract &amp; PDF Document Reviewer</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Managers read 40-page supplier agreements or regulatory notices line by line just to find key dates and fees.</div>
+              <div class="sample-after"><strong>With AI:</strong> Upload any PDF or Word document; AI extracts obligations, renewal dates, payment terms, and unusual clauses in under a minute.</div>
+            </div>
+            <div class="sample-flow">Drop PDF / Word doc &rarr; AI highlights key terms &rarr; Export summary</div>
+          </div>
+          <div class="sample-tools">Connects: PDF &bull; Microsoft Word &bull; Email</div>
+        </article>
+
+        <!-- Sample 8 -->
+        <article class="sample-card" data-category="finance">
+          <div>
+            <span class="sample-tag">Finance &amp; Admin</span>
+            <h3 class="sample-title">Polite Invoice &amp; Payment Reminder Assistant</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Unpaid invoices slip through the cracks because nobody likes chasing clients manually.</div>
+              <div class="sample-after"><strong>With AI:</strong> Checks due dates on your invoice sheet and sends polite, branded reminders before and after due dates, flagging overdue accounts to Finance.</div>
+            </div>
+            <div class="sample-flow">Invoice sheet due date &rarr; Scheduled reminder sent &rarr; Finance alerted</div>
+          </div>
+          <div class="sample-tools">Connects: Google Sheets / Excel &bull; Email &bull; WhatsApp</div>
+        </article>
+
+        <!-- Sample 9 -->
+        <article class="sample-card" data-category="sales">
+          <div>
+            <span class="sample-tag">Sales &amp; WhatsApp</span>
+            <h3 class="sample-title">Customer Support Inbox Sorter &amp; Reply Drafter</h3>
+            <div class="sample-compare">
+              <div class="sample-before"><strong>Old way:</strong> Urgent client complaints sit buried under newsletters and routine questions in info@.</div>
+              <div class="sample-after"><strong>With AI:</strong> Sorts incoming emails by urgency, routes them to the right department, and prepares a clear draft reply for your staff to review and send.</div>
+            </div>
+            <div class="sample-flow">Shared inbox &rarr; AI sorts &amp; drafts reply &rarr; Staff approves &amp; sends</div>
+          </div>
+          <div class="sample-tools">Connects: Gmail &bull; Outlook &bull; Shared Inbox</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: How We Build It -->
+  <section class="section-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">02 // How We Build It</span>
+        <h2 class="section-title">From manual headache to working automation in 4 steps.</h2>
+      </div>
+
+      <div class="pathway-grid">
+        <div class="pathway-card">
+          <span class="pathway-num">01</span>
+          <span class="pathway-meta">Day 1 &bull; 45 Mins</span>
+          <h4>Free Workflow Audit</h4>
+          <p>We look at how your team works today and pinpoint the 3–5 manual tasks costing the most time.</p>
+        </div>
+        <div class="pathway-card">
+          <span class="pathway-num">02</span>
+          <span class="pathway-meta">Day 3 &bull; Clear Scope</span>
+          <h4>Plain-English Plan &amp; Fixed Cost</h4>
+          <p>You receive a clear written plan showing what gets automated, how long it takes, and the exact cost.</p>
+        </div>
+        <div class="pathway-card">
+          <span class="pathway-num">03</span>
+          <span class="pathway-meta">Week 1–2 &bull; Build</span>
+          <h4>Safe Build With Human Approvals</h4>
+          <p>We connect your existing tools (WhatsApp, Email, Excel, Sheets) so sensitive actions always wait for staff approval.</p>
+        </div>
+        <div class="pathway-card">
+          <span class="pathway-num">04</span>
+          <span class="pathway-meta">Ongoing &bull; Support</span>
+          <h4>Staff Training &amp; Ongoing Care</h4>
+          <p>We train your team in plain language and monitor every workflow so it keeps working reliably.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Built Safely for Your Business -->
+  <section class="section-green">
+    <div class="container leaders-split">
+      <div class="leaders-photo-box">
+        <img src="auto-safety-team.jpg" alt="Nigerian executives reviewing automated business reports in boardroom" loading="lazy" />
+        <div class="leaders-photo-caption">
+          Your team stays in full control—AI prepares the work, your managers approve the decisions.
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">03 // Safety &amp; Control</span>
+        <h2 class="section-title" style="margin-bottom: 32px;">Built safely for Nigerian businesses.</h2>
+
+        <div class="leaders-cards">
+          <div class="leader-row">
+            <span class="leader-role">01 / Privacy First</span>
+            <h3>Your Company Data Stays Private</h3>
+            <p>Built on private business accounts—your invoices, CVs, and client messages are never shared with other companies.</p>
+          </div>
+
+          <div class="leader-row">
+            <span class="leader-role">02 / Human Approval</span>
+            <h3>Your Team Stays in Control</h3>
+            <p>AI drafts, organises, and prepares; your staff approve payments, sensitive emails, and final decisions.</p>
+          </div>
+
+          <div class="leader-row">
+            <span class="leader-role">03 / Zero Disruption</span>
+            <h3>Works With Tools You Already Use</h3>
+            <p>Connects cleanly to WhatsApp, Gmail, Outlook, Microsoft Excel, and Google Sheets—no expensive software switch required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Simple Pricing Options -->
+  <section class="section-offwhite">
+    <div class="container">
+      <div class="section-head-split">
+        <div>
+          <span class="eyebrow">04 // Automation Pricing</span>
+          <h2 class="section-title">Start small with one workflow, or automate a whole department.</h2>
+        </div>
+        <a href="#automation-contact" class="btn btn-green">Book Free Workflow Audit &rarr;</a>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="price-tier">01 / Single Workflow</span>
+            <div class="price-amount">From &#8358;250,000</div>
+            <p class="price-desc">One-time build for <strong>one high-impact task</strong>.</p>
+            <ul class="price-list">
+              <li>Pick 1 workflow (e.g. WhatsApp lead capture or Invoice reader)</li>
+              <li>Built and tested with your team in 1–2 weeks</li>
+              <li>Staff walkthrough &amp; plain-English guide</li>
+              <li>30-day warranty and adjustments included</li>
+            </ul>
+          </div>
+          <a href="#automation-contact" class="btn btn-outline-green btn-block">Start With One Workflow</a>
+        </div>
+
+        <div class="price-card dark">
+          <div>
+            <span class="price-tier">02 / Department Pack (Most Popular)</span>
+            <div class="price-amount">From &#8358;650,000</div>
+            <p class="price-desc">Setup + optional monthly care for <strong>one department</strong>.</p>
+            <ul class="price-list">
+              <li>Up to 3 connected automations (Sales, Finance, HR or Ops)</li>
+              <li>Custom templates tailored to your documents and tone</li>
+              <li>Full team training session in person or online</li>
+              <li>Optional monthly monitoring &amp; updates</li>
+            </ul>
+          </div>
+          <a href="#automation-contact" class="btn btn-white btn-block">Book Department Audit &rarr;</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="price-tier">03 / Ongoing IT + AI Partner</span>
+            <div class="price-amount" style="font-size: 2.2rem;">Let's Talk</div>
+            <p class="price-desc">For companies combining <strong>managed IT &amp; AI automation</strong>.</p>
+            <ul class="price-list">
+              <li>Managed IT support for all staff computers &amp; website</li>
+              <li>Rolling monthly automation roadmap across departments</li>
+              <li>Desktop Office Assistant &amp; meeting minutes for your team</li>
+              <li>Quarterly review with management</li>
+            </ul>
+          </div>
+          <a href="#automation-contact" class="btn btn-outline-green btn-block">Get a Custom Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: FAQ -->
+  <section class="section-white" id="faq">
+    <div class="container faq-split">
+      <div>
+        <span class="eyebrow">05 // FAQ</span>
+        <h2 class="section-title">Common questions.</h2>
+        <p class="section-desc">Plain answers before we look at your workflow.</p>
+      </div>
+
+      <div class="faq-list" id="faqAccordion">
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger">
+            <span>Do we need to buy new software or change how our staff work?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            No. We build around the tools your office already uses—WhatsApp, Gmail, Outlook, Microsoft Excel, and Google Sheets—so your team does not have to learn a complicated new platform.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>Is our company data safe?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            Yes. Every workflow runs on your company's own private accounts, with strict access controls. Sensitive actions like sending client emails or approving payments always wait for a human on your team to confirm.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>How long does it take to build our first automation?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            Most single workflows go live in 1 to 2 weeks after our initial 45-minute audit. Larger department packs typically take 2 to 4 weeks including team testing and training.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>Can we start with just one workflow to see if it works?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-content">
+            Yes—that is how most clients start. Pick the single most repetitive task in your office, test the results for a few weeks, and expand only when you are happy.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Book Free AI Workflow Audit -->
+  <section class="section-green" id="automation-contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">06 // Get Started</span>
+        <h2 class="section-title">Book a free 45-minute AI Workflow Audit.</h2>
+        <p class="section-desc" style="max-width: 480px; margin-bottom: 28px;">
+          Tell us which repetitive tasks slow your team down. We'll walk through your options in plain English and give you a fixed-price plan.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="#samples" class="btn btn-outline-white">Review Samples &uarr;</a>
+          <a href="mailto:hello@itdepartment.ng" class="btn btn-white">Email hello@itdepartment.ng</a>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <img src="logo-full.svg" alt="IT Department" style="height: 32px; width: auto; margin-bottom: 16px;" />
+        <h3 style="font-size: 1.45rem; font-weight: 500; margin-bottom: 6px; color: var(--green);">Book a Free AI Workflow Audit</h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 20px;">We respond within 2 business hours.</p>
+
+        <form id="automationForm"
+          data-google-sheet-url="https://script.google.com/macros/s/AKfycbyHLWNQjkpMa9gRQmT10kTybrdS-iTWeJHEGodXFlD0AMoIDWCLb2SNlaa7tU3jf9B8ew/exec"
+          data-crm-pilot-url="https://itdepartment-crm.vercel.app/api/crm/pilot-leads">
+          <div class="form-row-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="aName">Full Name *</label>
+              <input type="text" id="aName" name="full_name" required placeholder="Chidi Okafor" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="aRole">Your Role *</label>
+              <select id="aRole" name="role">
+                <option>CEO / Managing Director</option>
+                <option>COO / Operations</option>
+                <option>HR / People Manager</option>
+                <option>Finance / Admin Manager</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="aCompany">Organisation Name *</label>
+              <input type="text" id="aCompany" name="company_name" required placeholder="Nexus Holdings Ltd" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="aContact">Work Email &amp; Phone *</label>
+              <input type="text" id="aContact" name="contact" required placeholder="chidi@company.com / 0803..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="aWorkflow">What would you like to automate first?</label>
+            <select id="aWorkflow" name="workflow">
+              <option>WhatsApp Lead &amp; Customer Replies</option>
+              <option>Invoice &amp; Receipt Data Entry</option>
+              <option>Meeting Minutes &amp; Action Items</option>
+              <option>HR / CV Screening &amp; Onboarding</option>
+              <option>Daily CEO Reports &amp; Payment Reminders</option>
+              <option>Multiple / Not Sure Yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="aNotes">Short note (optional)</label>
+            <textarea id="aNotes" name="notes" rows="2" placeholder="Tell us briefly what takes your team the most manual time..."></textarea>
+          </div>
+
+          <button type="submit" id="automationSubmitBtn" class="btn btn-green btn-block">Book Free Workflow Audit &rarr;</button>
+          <p id="automationSuccessMsg"
+            style="display: none; margin-top: 14px; padding: 12px; background: var(--offwhite); border-left: 3px solid var(--green); font-size: 0.86rem;">
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="index.html" class="brand-logo" aria-label="IT Department Home">
+          <img src="logo-full-light.svg" alt="IT Department (itdepartment.ng)" class="brand-full-logo" />
+        </a>
+
+        <div class="footer-links">
+          <a href="index.html#services">Services</a>
+          <a href="ai-automation.html">AI Automation</a>
+          <a href="index.html#leaders">For CEOs, HR &amp; Admin</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="calculator.html">Price Calculator</a>
+          <a href="https://itdepartment-crm.vercel.app" target="_blank" rel="noopener">Team Login</a>
+          <a href="mailto:hello@itdepartment.ng">hello@itdepartment.ng</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 IT Department Nigeria. All rights reserved.</span>
+        <span>Lagos, Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
