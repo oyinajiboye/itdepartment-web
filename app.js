@@ -276,6 +276,53 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 3d. Dedicated Workflow Audit Booking Page (book-audit.html)
+  // ---------------------------------------------------------------------------
+  const auditBookingForm = document.getElementById('auditBookingForm');
+  const auditBookingSuccessMsg = document.getElementById('auditBookingSuccessMsg');
+  const auditBookingSubmitBtn = document.getElementById('auditBookingSubmitBtn');
+  const bDateInput = document.getElementById('bDate');
+
+  if (bDateInput) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    bDateInput.min = `${yyyy}-${mm}-${dd}`;
+  }
+
+  if (auditBookingForm) {
+    auditBookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('bName')?.value || '').trim();
+      const company = (document.getElementById('bCompany')?.value || '').trim();
+      const designation = (document.getElementById('bDesignation')?.value || '').trim();
+      const contact = (document.getElementById('bContact')?.value || '').trim();
+      const date = (document.getElementById('bDate')?.value || '').trim();
+      const time = (document.getElementById('bTime')?.value || '').trim();
+
+      await submitLeadForm({
+        form: auditBookingForm,
+        submitBtn: auditBookingSubmitBtn,
+        defaultBtnHtml: 'Confirm My Available Date &rarr;',
+        statusEl: auditBookingSuccessMsg,
+        payload: {
+          timestamp: new Date().toISOString(),
+          full_name: name,
+          role: `${designation} [Audit Booking: ${date} — ${time}]`,
+          company_name: company,
+          contact,
+          staff_pcs: 10,
+          source: window.location.href,
+        },
+        subjectPrefix: 'AI Workflow Audit booking: ',
+        mailBody: `Name: ${name}\nOrganisation: ${company}\nDesignation: ${designation}\nContact: ${contact}\nAvailable Date: ${date}\nPreferred Time: ${time}`,
+        successText: `We've received your booking for ${company} (${date}, ${time}). Our team will reach out within 2 business hours to confirm.`,
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // 3c. Live Hero Auto-Typing Automation Simulator (#autoLiveDemo)
   // ---------------------------------------------------------------------------
   const autoLiveDemo = document.getElementById('autoLiveDemo');

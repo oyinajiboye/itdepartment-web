@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Free AI Workflow Audit — IT Department Nigeria (itdepartment.ng)</title>
+  <meta name="description"
+    content="Pick an available date for a free 45-minute AI Workflow Audit for your Lagos office. See which manual tasks can be automated safely." />
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Free 45-minute AI Workflow Audit for Nigerian companies</span>
+    <a href="ai-automation.html#samples">See 9 Automation Samples &rarr;</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="IT Department Home">
+        <img src="logo-full-light.svg" alt="IT Department" class="brand-full-logo" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#services">What We Do</a>
+        <a href="ai-automation.html">AI Automation</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="calculator.html" class="btn btn-outline-white btn-sm">See Your Price</a>
+        <a href="index.html#contact" class="btn btn-white btn-sm">Free 7-Day Trial &rarr;</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="index.html#services">What We Do</a>
+      <a href="ai-automation.html">AI Automation</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="calculator.html">Price Calculator</a>
+    </nav>
+  </header>
+
+  <!-- Audit Booking Section -->
+  <section class="section-green" style="min-height: calc(100vh - 220px); display: flex; align-items: center;">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Free 45-Minute AI Workflow Audit</span>
+        <h1 class="section-title" style="font-size: clamp(2.1rem, 4vw, 3.3rem); margin-bottom: 18px;">
+          Pick a date that works for your team.
+        </h1>
+        <p class="section-desc" style="max-width: 490px; margin-bottom: 28px;">
+          Fill out this short form and our team will confirm your session within 2 business hours—in person at your
+          Lagos office or online.
+        </p>
+
+        <ul class="price-list" style="margin-bottom: 30px; max-width: 480px; opacity: 0.92;">
+          <li>Spot 2–3 manual tasks wasting the most hours every week</li>
+          <li>See how AI fits your existing WhatsApp, Email &amp; Excel</li>
+          <li>Receive a plain-English plan with fixed pricing — zero obligation</li>
+        </ul>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="ai-automation.html#samples" class="btn btn-outline-white">Explore 9 Automation Samples &rarr;</a>
+          <a href="mailto:hello@itdepartment.ng" class="btn btn-white">Email hello@itdepartment.ng</a>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <img src="logo-full.svg" alt="IT Department" style="height: 32px; width: auto; margin-bottom: 16px;" />
+        <h2 style="font-size: 1.45rem; font-weight: 500; margin-bottom: 6px; color: var(--green);">
+          Book Your Free Workflow Audit
+        </h2>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 20px;">
+          Takes 30 seconds. Our team will reach out to confirm your slot.
+        </p>
+
+        <form id="auditBookingForm"
+          data-google-sheet-url="https://script.google.com/macros/s/AKfycbyHLWNQjkpMa9gRQmT10kTybrdS-iTWeJHEGodXFlD0AMoIDWCLb2SNlaa7tU3jf9B8ew/exec"
+          data-crm-pilot-url="https://itdepartment-crm.vercel.app/api/crm/pilot-leads">
+          <div class="form-row-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bName">Full Name *</label>
+              <input type="text" id="bName" name="full_name" required placeholder="Chidi Okafor" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bCompany">Organisation *</label>
+              <input type="text" id="bCompany" name="company_name" required placeholder="Nexus Holdings Ltd" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bDesignation">Designation *</label>
+              <input type="text" id="bDesignation" name="designation" required placeholder="e.g. CEO, COO, HR Manager, Admin Head" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bContact">Work Email or Phone *</label>
+              <input type="text" id="bContact" name="contact" required placeholder="chidi@company.com / 0803..." />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bDate">Available Date *</label>
+              <input type="date" id="bDate" name="available_date" required />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bTime">Preferred Time</label>
+              <select id="bTime" name="preferred_time">
+                <option>Morning (10:00 AM)</option>
+                <option>Midday (1:00 PM)</option>
+                <option>Afternoon (4:00 PM)</option>
+                <option>Any time on that day</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="auditBookingSubmitBtn" class="btn btn-green btn-block" style="margin-top: 8px;">
+            Confirm My Available Date &rarr;
+          </button>
+          <p id="auditBookingSuccessMsg"
+            style="display: none; margin-top: 14px; padding: 12px; background: var(--offwhite); border-left: 3px solid var(--green); font-size: 0.86rem;">
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="index.html" class="brand-logo" aria-label="IT Department Home">
+          <img src="logo-full-light.svg" alt="IT Department (itdepartment.ng)" class="brand-full-logo" />
+        </a>
+
+        <div class="footer-links">
+          <a href="index.html#services">Services</a>
+          <a href="ai-automation.html">AI Automation</a>
+          <a href="index.html#leaders">For CEOs, HR &amp; Admin</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="calculator.html">Price Calculator</a>
+          <a href="https://itdepartment-crm.vercel.app" target="_blank" rel="noopener">Team Login</a>
+          <a href="mailto:hello@itdepartment.ng">hello@itdepartment.ng</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 IT Department Nigeria. All rights reserved.</span>
+        <span>Lagos, Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
