@@ -169,11 +169,11 @@
         strong.textContent = "Sorry, we couldn't send your request. ";
         const mail = document.createElement('a');
         mail.href =
-          'mailto:hello@itdepartment.ng?subject=' +
+          'mailto:damola@itdepartment.ng?subject=' +
           encodeURIComponent(subjectPrefix + payload.company_name) +
           '&body=' +
           encodeURIComponent(mailBody);
-        mail.textContent = 'hello@itdepartment.ng';
+        mail.textContent = 'damola@itdepartment.ng';
         mail.style.textDecoration = 'underline';
         statusEl.append(
           strong,
@@ -206,6 +206,7 @@
         defaultBtnHtml: 'Book My Free Trial &rarr;',
         statusEl: pilotSuccessMsg,
         payload: {
+          form_type: 'pilot',
           timestamp: new Date().toISOString(),
           full_name: name,
           role,
@@ -260,9 +261,13 @@
         defaultBtnHtml: 'Book Free Workflow Audit &rarr;',
         statusEl: automationSuccessMsg,
         payload: {
+          form_type: 'ai_automation',
           timestamp: new Date().toISOString(),
           full_name: name,
           role: `${role} [AI Automation: ${summaryNote}]`,
+          designation: role,
+          workflow,
+          notes,
           company_name: company,
           contact,
           staff_pcs: 10,
@@ -307,9 +312,13 @@
         defaultBtnHtml: 'Confirm My Available Date &rarr;',
         statusEl: auditBookingSuccessMsg,
         payload: {
+          form_type: 'audit_booking',
           timestamp: new Date().toISOString(),
           full_name: name,
           role: `${designation} [Audit Booking: ${date} — ${time}]`,
+          designation: designation,
+          available_date: date,
+          preferred_time: time,
           company_name: company,
           contact,
           staff_pcs: 10,
